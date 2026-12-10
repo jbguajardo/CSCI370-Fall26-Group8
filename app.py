@@ -176,9 +176,7 @@ elif page == "Books":
     
     #Add a Book record
     with st.expander("+ Add Book"):
-
         with st.form("add_book_form", clear_on_submit=True):
-
             book_id = st.text_input("Book ID")
             title = st.text_input("Title")
             author = st.text_input("Author")
@@ -207,7 +205,6 @@ elif page == "Books":
             )
 
             if submitted:
-
                 if not book_id.strip() or not title.strip():
                     st.error("Book ID and title are required.")
 
@@ -533,7 +530,7 @@ elif page == "Adaptations":
                 min_value=1,
                 step=1
             )
-            gut_id = st.text_input("Gutenberg ID")
+            gut_id = f"GUT_" + st.text_input("Gutenberg ID")
             book_id = st.number_input(
                 "Book ID",
                 value=None,
@@ -591,7 +588,7 @@ elif page == "Adaptations":
                         """
                         params = (
                             adaptation_id,
-                            gut_id or None,
+                            gut_id,
                             book_id,
                             title.strip(),
                             author or None,
@@ -609,7 +606,7 @@ elif page == "Adaptations":
                     except (psycopg.Error, ValueError) as e:
                         st.error(f"Could not add adaptation: {e}")
 
-    # Search and display adaptations
+    #Search and display adaptations
     search_by = st.selectbox(
         "Search by",
         ["Title", "Author", "Genre"]

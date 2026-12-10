@@ -924,7 +924,7 @@ elif page == "Finances":
                         )
 
 
-    # Search and display financial records
+    # Search and display financial records, top 20
     search = st.text_input("Search by movie title")
 
     col1, col2, col3 = st.columns(3)
@@ -1066,21 +1066,7 @@ elif page == "Finances":
                 )
                 df = run_query(sql, params)
 
-                st.dataframe(df, use_container_width=True)
-
-                st.subheader("Average Profit Comparison")
-
-                chart_df = df.copy()
-                chart_df["average_profit"] = pd.to_numeric(
-                    chart_df["average_profit"]
-                )
-
-                st.bar_chart(
-                    chart_df,
-                    x="period",
-                    y="average_profit",
-                    color="#7DA572"
-                )
+                st.dataframe(df, width="stretch")
 
             except psycopg.Error:
                 st.error("Could not compare profitability.")
